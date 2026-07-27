@@ -1,0 +1,85 @@
+{
+  "name": "dotnet-solution-snapshot",
+  "displayName": "Solution Snapshot for .NET",
+  "description": "Generate a Markdown snapshot of a .NET solution: projects, target frameworks, NuGet packages, project references and version conflicts.",
+  "version": "0.1.0",
+  "publisher": "stonebyte",
+  "license": "MIT",
+  "pricing": "Free",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#2B2E33",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "dotnet",
+    "csharp",
+    "csproj",
+    "solution",
+    "nuget",
+    "documentation"
+  ],
+  "homepage": "https://github.com/stonebyteio/dotnet-solution-snapshot#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/stonebyteio/dotnet-solution-snapshot.git"
+  },
+  "bugs": {
+    "url": "https://github.com/stonebyteio/dotnet-solution-snapshot/issues"
+  },
+  "qna": "https://github.com/stonebyteio/dotnet-solution-snapshot/issues",
+  "main": "./out/src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "dotnetSolutionSnapshot.openDocument",
+        "title": "Open as Markdown Document",
+        "category": "Solution Snapshot"
+      },
+      {
+        "command": "dotnetSolutionSnapshot.copyToClipboard",
+        "title": "Copy Markdown to Clipboard",
+        "category": "Solution Snapshot"
+      }
+    ],
+    "configuration": {
+      "title": "Solution Snapshot for .NET",
+      "properties": {
+        "dotnetSolutionSnapshot.exclude": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["**/bin/**", "**/obj/**", "**/node_modules/**", "**/.git/**"],
+          "markdownDescription": "Glob patterns excluded when scanning for solution and project files."
+        },
+        "dotnetSolutionSnapshot.includeProperties": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["LangVersion", "Nullable", "ImplicitUsings"],
+          "markdownDescription": "MSBuild properties shown in the per-project details section. Empty array omits the section."
+        },
+        "dotnetSolutionSnapshot.maxProjects": {
+          "type": "number",
+          "default": 300,
+          "markdownDescription": "Safety limit on the number of project files read in a single scan."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test out/test/",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.5.4"
+  }
+}
